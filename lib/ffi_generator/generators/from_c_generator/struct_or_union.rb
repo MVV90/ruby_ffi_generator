@@ -3,7 +3,7 @@ module FFIGenerate
     class StructOrUnion < Type
 
       attr_accessor :writer, :name, :description
-      attr_reader :fields, :oo_functions, :written
+      attr_reader :fields, :attributes, :oo_functions, :written
 
       def initialize(generator, name, is_union)
         @generator = generator
@@ -12,6 +12,7 @@ module FFIGenerate
         @is_union = is_union
         @description = []
         @fields = []
+        @attributes = {}
         @oo_functions = []
         @written = false
       end

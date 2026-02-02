@@ -87,6 +87,10 @@ module FFIGenerate
         String.from_c(C.get_cursor_spelling(@c)).to_s
       end
 
+      def attribute?
+        C.is_attribute(kind) == 1
+      end
+
       def ==(other)
         other.is_a?(self.class) && C.equal_cursors(@c, other.c) == 1
       end

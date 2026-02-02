@@ -319,7 +319,17 @@ module FFIGenerate
           last_nested_declaration = nil
           struct.fields << { name: field_name, type: field_type, comment: field_comment }
         else
-          raise
+          if child.attribute?
+            attr_name = child.extent.tokens.find { |token| token.kind == :identifier }
+            attr_value = child.extent.tokens.find { |token| token.kind == :literal }
+            if attr_name
+              struct.attributes[attr_name.spelling.to_sym] = attr_value ? attr_value.spelling : true
+            else
+              raise "Unexpected attribute item #{child}"
+            end
+          else
+            raise "Unrecognized item #{child.kind}"
+          end
         end
       end
 
