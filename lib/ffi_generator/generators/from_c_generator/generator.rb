@@ -525,7 +525,7 @@ module FFIGenerate
     def resolve_type(full_type, is_array = false)
       canonical_type = full_type.canonical
       data_array = case canonical_type.kind
-      when :void, :bool, :u_char, :u_short, :u_int, :u_long, :u_long_long, :char_s, :s_char, :short, :int, :long, :long_long, :float, :double
+      when :void, :bool, :u_char, :u_short, :u_int, :u_long, :u_long_long, :char_s, :s_char, :short, :int, :long, :long_long, :float, :double, :long_double
         PrimitiveType.new(canonical_type.kind)
       when :pointer
         if is_array

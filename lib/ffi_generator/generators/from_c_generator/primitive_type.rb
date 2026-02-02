@@ -18,7 +18,7 @@ module FFIGenerate
           "Boolean"
         when :u_char, :u_short, :u_int, :u_long, :u_long_long, :char_s, :s_char, :short, :int, :long, :long_long
           "Integer"
-        when :float, :double
+        when :float, :double, :long_double
           "Float"
         end
       end
@@ -39,6 +39,7 @@ module FFIGenerate
         when :long_long       then ":long_long"
         when :float           then ":float"
         when :double          then ":double"
+        when :long_double     then ":long_double"
         end
       end
 
