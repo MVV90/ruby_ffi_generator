@@ -2,6 +2,8 @@ module FFIGenerate
   class Generator
     class PrimitiveType < Type
 
+      attr_reader :clang_type
+
       def initialize(clang_type)
         @clang_type = clang_type
       end
