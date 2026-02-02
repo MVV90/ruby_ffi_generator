@@ -4,7 +4,7 @@ require 'ffi'
 
 module FFIGenerate::Clang::C
   extend FFI::Library
-  ffi_lib "clang-15"
+  ffi_lib ["clang-15", "clang"]
 
   def self.attach_function(name, *_)
     begin; super; rescue FFI::NotFoundError => e
