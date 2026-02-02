@@ -23,7 +23,7 @@ module FFIGenerate
         end
       end
 
-      def ruby_ffi_type
+      def ruby_ffi_type(usecase = nil)
         case @clang_type
         when :void            then ":void"
         when :bool            then ":bool"

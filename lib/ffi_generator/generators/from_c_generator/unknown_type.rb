@@ -10,7 +10,7 @@ module FFIGenerate
         "error_unknown"
       end
 
-      def ruby_ffi_type
+      def ruby_ffi_type(usecase = nil)
         ":char"
       end
 

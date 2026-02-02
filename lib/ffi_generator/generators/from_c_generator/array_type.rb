@@ -15,8 +15,8 @@ module FFIGenerate
         "array"
       end
 
-      def ruby_ffi_type
-        if @constant_size
+      def ruby_ffi_type(usecase = nil)
+        if @constant_size && usecase != :function_argument
           "[#{@element_type.ruby_ffi_type}, #{@constant_size}]"
         else
           ":pointer"

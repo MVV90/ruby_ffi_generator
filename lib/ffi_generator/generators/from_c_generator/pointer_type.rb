@@ -17,7 +17,7 @@ module FFIGenerate
         @pointee_name.to_ruby_downcase
       end
 
-      def ruby_ffi_type
+      def ruby_ffi_type(usecase = nil)
         ":pointer"
       end
 
