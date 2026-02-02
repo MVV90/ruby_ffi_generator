@@ -23,7 +23,7 @@ module FFIGenerate
             writer.puts "", "= Fields:"
             @fields.each do |field|
               writer.puts ":#{field[:name].to_ruby_downcase} ::"
-              writer.write_description field[:comment], false, "  (#{field[:type].ruby_description}) ", "  "
+              writer.write_description field[:comment], false, "  (#{field[:type].ruby_description})", "  "
             end
           end
         end
@@ -38,10 +38,10 @@ module FFIGenerate
               writer.puts "" unless index == 0
               writer.comment do
                 function.parameters[1..-1].each do |parameter|
-                  writer.write_description parameter[:description], false, "@param [#{parameter[:type].ruby_description}] #{parameter[:name].to_ruby_downcase} ", "  "
+                  writer.write_description parameter[:description], false, "@param [#{parameter[:type].ruby_description}] #{parameter[:name].to_ruby_downcase}", "  "
                 end
                 return_type = function.return_type.is_a?(StructOrUnion) ? function.return_type.ruby_name : function.return_type.ruby_description
-                writer.write_description function.return_value_description, false, "@return [#{return_type}] ", "  "
+                writer.write_description function.return_value_description, false, "@return [#{return_type}]", "  "
               end
               writer.puts "def #{name.to_ruby_downcase}(#{parameter_names.join(', ')})"
               writer.indent do
