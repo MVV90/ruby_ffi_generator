@@ -32,7 +32,7 @@ module FFIGenerate
           writer.puts "@scope class"
         end
 
-        ffi_signature = "[#{@parameters.map{ |parameter| parameter[:type].ruby_ffi_type }.join(', ')}], #{@return_type.ruby_ffi_type}"
+        ffi_signature = "[#{@parameters.map{ |parameter| parameter[:type].ruby_ffi_type(:function_argument) }.join(', ')}], #{@return_type.ruby_ffi_type}"
 
         if @is_callback
           write_callback(ruby_name, ffi_signature)
@@ -69,7 +69,7 @@ module FFIGenerate
         @ruby_name ||= @name.to_ruby_downcase
       end
 
-      def ruby_ffi_type
+      def ruby_ffi_type(usecase = nil)
         ":#{ruby_name}"
       end
 

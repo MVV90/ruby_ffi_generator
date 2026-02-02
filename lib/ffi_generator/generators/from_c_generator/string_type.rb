@@ -10,7 +10,7 @@ module FFIGenerate
         "String"
       end
 
-      def ruby_ffi_type
+      def ruby_ffi_type(usecase = nil)
         ":string"
       end
 

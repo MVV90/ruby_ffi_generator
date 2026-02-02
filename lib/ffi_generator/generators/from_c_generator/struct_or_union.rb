@@ -70,7 +70,7 @@ module FFIGenerate
         @ruby_name ||= @name.to_ruby_classname
       end
 
-      def ruby_ffi_type
+      def ruby_ffi_type(usecase = nil)
         @written ? ruby_name : ":pointer"
       end
 

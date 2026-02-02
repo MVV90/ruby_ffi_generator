@@ -14,7 +14,7 @@ module FFIGenerate
         @inner_type.ruby_name
       end
 
-      def ruby_ffi_type
+      def ruby_ffi_type(usecase = nil)
         "#{@inner_type.ruby_ffi_type}.by_value"
       end
 
