@@ -1,5 +1,10 @@
 require 'ffi'
 
+module FFIGenerate
+  module Clang
+  end
+end
+
 require 'ffi_generator/clang/c'
 require 'ffi_generator/clang/c/type'
 require 'ffi_generator/clang/cursor'
