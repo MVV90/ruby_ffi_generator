@@ -66,6 +66,14 @@ module FFIGenerate
         @written = true
       end
 
+      def struct?
+        !@is_union
+      end
+
+      def union?
+        @is_union
+      end
+
       def ruby_name
         @ruby_name ||= @name.to_ruby_classname
       end

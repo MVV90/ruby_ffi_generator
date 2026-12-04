@@ -2,6 +2,8 @@ module FFIGenerate
   class Generator
     class ByValueType < Type
 
+      attr_reader :inner_type
+
       def initialize(inner_type)
         @inner_type = inner_type
       end

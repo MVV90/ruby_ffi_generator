@@ -2,6 +2,9 @@ module FFIGenerate
   class Generator
     class ArrayType < Type
 
+      attr_reader :element_type
+      attr_reader :constant_size
+
       def initialize(element_type, constant_size)
         @element_type = element_type
         @constant_size = constant_size
