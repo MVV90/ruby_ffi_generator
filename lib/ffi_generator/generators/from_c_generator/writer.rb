@@ -36,7 +36,9 @@ module FFIGenerate
       def write_array(array, separator = "", first_line_prefix = "", other_lines_prefix = "")
         array.each_with_index do |entry, index|
           entry = yield(entry) if block_given?
-          puts("#{index == 0 ? first_line_prefix : other_lines_prefix}#{entry}#{index < array.size - 1 ? separator : ''}")
+          prefix = index == 0 ? first_line_prefix : other_lines_prefix
+          entry = ' ' + entry if !prefix.to_s.empty? && prefix.to_s[-1] != ' ' && !entry.to_s.empty?
+          puts("#{prefix}#{entry}#{index < array.size - 1 ? separator : ''}")
         end
       end
 

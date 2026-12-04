@@ -26,9 +26,9 @@ module FFIGenerate
           writer.puts "", "<em>This entry is only for documentation and no real method.</em>" if @is_callback
           writer.puts "", "@method #{@is_callback ? "_callback_#{ruby_name}_" : ruby_name}(#{@parameters.map{ |parameter| parameter[:name].to_ruby_downcase }.join(', ')})"
           @parameters.each do |parameter|
-            writer.write_description parameter[:description], false, "@param [#{parameter[:type].ruby_description}] #{parameter[:name].to_ruby_downcase} ", "  "
+            writer.write_description parameter[:description], false, "@param [#{parameter[:type].ruby_description}] #{parameter[:name].to_ruby_downcase}", "  "
           end
-          writer.write_description @return_value_description, false, "@return [#{@return_type.ruby_description}] ", "  "
+          writer.write_description @return_value_description, false, "@return [#{@return_type.ruby_description}]", "  "
           writer.puts "@scope class"
         end
 
